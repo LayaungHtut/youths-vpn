@@ -1,0 +1,9 @@
+node_modules
+build
+.svelte-kit
+.cursor
+.gemini
+.github
+android
+playwright-report
+test-results
