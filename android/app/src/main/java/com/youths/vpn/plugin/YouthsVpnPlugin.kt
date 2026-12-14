@@ -78,14 +78,14 @@ class YouthsVpnPlugin : Plugin(), VpnEventListener {
     }
 
     @PluginMethod
-    fun checkPermissions(call: PluginCall) {
+    override fun checkPermissions(call: PluginCall) {
         call.resolve(
             JSObject().put("vpn", if (controller.isPermissionGranted()) "granted" else "prompt")
         )
     }
 
     @PluginMethod
-    fun requestPermissions(call: PluginCall) {
+    override fun requestPermissions(call: PluginCall) {
         val intent = VpnService.prepare(context)
         if (intent == null) {
             call.resolve(JSObject().put("vpn", "granted"))

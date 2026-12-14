@@ -67,7 +67,7 @@ class VpnController(context: Context) {
     private val appContext = context.applicationContext
     private val keyStore = WireGuardKeyStore(appContext)
     private val backend = GoBackend(appContext)
-    private val executor = Executors.newSingleThreadExecutor()
+    private val executor = Executors.newSingleThreadScheduledExecutor()
 
     @Volatile private var state = VpnStatuses.DISCONNECTED
     @Volatile var currentServerId: String? = null
